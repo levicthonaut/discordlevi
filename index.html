@@ -7,9 +7,9 @@
 <meta name="description" content="Levi P.N: links">
 <meta property="og:title" content="Levi P.N">
 <meta property="og:description" content="I was angry with my friend: I told my wrath, my wrath did end.">
-<meta property="og:image" content="https://raw.githubusercontent.com/levicthonaut/discordlevi/main/samurai_small.gif">
+<meta property="og:image" content="https://levicthonaut.github.io/discordlevi/avatar.png">
 <meta name="theme-color" content="#050507">
-<link rel="icon" href="samurai_small.gif">
+<link rel="icon" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
    PICTURE pixel megastructures rising from a night sea (city.gif), rain and flickering neon, behind a chamfered HUD panel
    COLOUR near-black ground, neon yellow leads, cyan support, red for alerts
    TYPE Chakra Petch display + Share Tech Mono text
-   LAYOUT one centred column ~460px on every screen; hazard ticker on top; sound dock bottom-right */
+   LAYOUT one centred column ~560px on every screen; hazard tickers top and bottom; sound dock bottom-right */
 :root{color-scheme:dark;--bg:#050507;--ink:#eef0f4;--soft:#9aa0ad;--yel:#f5e50b;--cyn:#19e6ff;--red:#ff2a4f;--line:rgba(245,229,11,.35);--panel:rgba(6,7,10,.8);
   --cut:14px}
 *{box-sizing:border-box;min-width:0}
@@ -44,14 +44,16 @@ a{color:inherit}
 
 /* hazard ticker */
 .ticker{position:sticky;top:0;z-index:5;overflow:hidden;background:var(--yel);color:#000;border-bottom:2px solid #000}
-.track{display:flex;width:max-content;animation:roll 26s linear infinite}
+.ticker.bottom{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:2px solid #000}
+.track.rev{animation-direction:reverse}
+.track{display:flex;width:max-content;animation:roll 60s linear infinite}
 .track span{white-space:nowrap;padding:7px 0;font:700 13px/1 "Chakra Petch",sans-serif;letter-spacing:.14em}
 .track b{display:inline-block;width:34px;height:13px;margin:0 16px;vertical-align:-2px;background:repeating-linear-gradient(135deg,#000 0 5px,transparent 5px 10px)}
 @keyframes roll{to{transform:translateX(-50%)}}
 
 /* panel */
-main{min-height:calc(100% - 30px);display:grid;place-items:center;padding:40px 16px 100px}
-.frame{position:relative;width:min(100%,460px);padding:2px;background:linear-gradient(135deg,var(--yel),rgba(245,229,11,.15) 40%,rgba(25,230,255,.5))}
+main{min-height:calc(100% - 60px);display:grid;place-items:center;padding:40px 16px 110px}
+.frame{position:relative;width:min(100%,560px);padding:2px;background:linear-gradient(135deg,var(--yel),rgba(245,229,11,.15) 40%,rgba(25,230,255,.5))}
 .card{position:relative;background:var(--panel);backdrop-filter:blur(6px);padding:18px 22px 22px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;color:var(--yel);border-bottom:1px solid var(--line);padding-bottom:10px}
 .top svg{width:26px;height:26px;flex:none}
@@ -72,7 +74,8 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 
 .msg{margin:22px 0 0;padding:12px 14px 12px;border-left:3px solid var(--yel);background:rgba(245,229,11,.05)}
 .msg h2{margin:0 0 8px;font:500 12px/1 "Share Tech Mono",monospace;letter-spacing:.16em;color:var(--yel)}
-.msg p{margin:0;min-height:1.6em;white-space:pre-wrap}
+.msg p{margin:0;min-height:1.6em;white-space:pre;font-size:clamp(11px,3.3vw,15px)}
+.msg{overflow:hidden}
 .msg footer{margin-top:8px;color:var(--soft);font-size:12.5px;letter-spacing:.12em;text-align:right;opacity:0;transition:opacity .6s}
 .msg footer.on{opacity:1}
 
@@ -96,7 +99,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 .barcode{width:120px;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.75}
 
 /* sound */
-.sound{--cut:9px;position:fixed;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;background:#000;border:1px solid var(--yel)}
+.sound{--cut:9px;position:fixed;right:16px;bottom:46px;z-index:6;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;background:#000;border:1px solid var(--yel)}
 .sound button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;background:var(--yel);color:#000}
 .sound button:focus-visible{outline:2px solid var(--cyn)}
 .sound svg{width:18px;height:18px}
@@ -108,7 +111,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 @keyframes eq{50%{height:14px}}
 [hidden]{display:none!important}
 @media(max-width:420px){.who{grid-template-columns:minmax(0,1fr);justify-items:start}.lk{grid-template-columns:28px 32px minmax(0,1fr) auto;gap:8px}}
-@media(prefers-reduced-motion:reduce){.track,#gate .bar i,.sound .bars i,.alive h1 .g::before,.alive h1 .g::after{animation:none}.links li{transition:none}}
+@media(prefers-reduced-motion:reduce){#gate .bar i,.sound .bars i,.alive h1 .g::before,.alive h1 .g::after{animation:none}.links li{transition:none}}
 </style>
 </head>
 <body>
@@ -119,8 +122,8 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 <div id="gate"><button type="button" id="enter"><span class="go">[ JACK IN ]</span><span class="bar"><i></i></span><span class="sub" id="gateSub">CLICK TO CONNECT // SOUND ON</span></button></div>
 
 <div class="ticker" aria-hidden="true"><div class="track">
-  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>DANCING AT ROCK BOTTOM<b></b>LEVI P.N<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>DANCING AT ROCK BOTTOM<b></b>LEVI P.N<b></b></span>
-  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>DANCING AT ROCK BOTTOM<b></b>LEVI P.N<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>DANCING AT ROCK BOTTOM<b></b>LEVI P.N<b></b></span>
+  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b></span>
+  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b></span>
 </div></div>
 
 <main>
@@ -130,7 +133,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5e50b" d="M3 2l5 5.5L12 6l4 1.5L21 2v9.5L17.5 16 12 22l-5.5-6L3 11.5z"/><path fill="#050507" d="M6.5 10.8l3.6 1.2-.6 1.4zM17.5 10.8l-3.6 1.2.6 1.4zM10.4 17h3.2L12 19.2z"/></svg>
     </div>
     <div class="who">
-      <div class="ava chamfer"><img class="chamfer" src="samurai_small.gif" alt="Levi P.N avatar" width="98" height="98"><span class="dot">● ONLINE</span></div>
+      <div class="ava chamfer"><img class="chamfer" src="avatar.png" alt="Levi P.N avatar" width="98" height="98"><span class="dot">● ONLINE</span></div>
       <div>
         <h1><span class="g" data-t="Levi P.N">Levi P.N</span></h1>
         <p class="handle"><em>@</em>levi_pn</p>
@@ -167,6 +170,11 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
   </article>
   </div>
 </main>
+
+<div class="ticker bottom" aria-hidden="true"><div class="track rev">
+  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b></span>
+  <span>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b>Δ/// POLICE ASSAULT IN PROGRESS ///Δ<b></b></span>
+</div></div>
 
 <div class="sound chamfer off" id="sound" hidden>
   <button type="button" id="mute" aria-label="Turn music on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></button>
