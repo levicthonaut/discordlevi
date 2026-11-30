@@ -60,7 +60,9 @@ main{min-height:calc(100% - 60px);display:grid;place-items:center;padding:40px 1
 .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:18px}
 .ava{position:relative;width:104px;height:104px;padding:3px;background:var(--yel);--cut:12px}
 .ava img{display:block;width:100%;height:100%;object-fit:cover;background:#000;--cut:10px}
-.ava .dot{position:absolute;left:-6px;bottom:-8px;background:#000;color:var(--cyn);font-size:11px;letter-spacing:.1em;padding:2px 6px;border:1px solid var(--cyn)}
+.avawrap{position:relative;justify-self:start}
+.avawrap .dot{position:absolute;left:-6px;bottom:-8px;background:#000;color:var(--cyn);font-size:11px;letter-spacing:.1em;padding:2px 6px;border:1px solid currentColor;white-space:nowrap;z-index:1}
+.avawrap .dot.glitching{transform:translateX(-2px) skewX(10deg);text-shadow:2px 0 var(--red),-2px 0 var(--cyn)}
 h1{margin:0;font:700 clamp(40px,11vw,58px)/.95 "Chakra Petch",sans-serif;letter-spacing:.02em;text-transform:uppercase}
 h1 .g{position:relative;display:inline-block}
 h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
@@ -70,7 +72,12 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 .handle{margin:6px 0 0;color:var(--soft);font-size:13px;letter-spacing:.08em}
 .handle em{font-style:normal;color:var(--yel)}
 .readout{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;letter-spacing:.12em;color:var(--soft)}
-.readout span::before{content:"▮ ";color:var(--cyn)}
+.readout .id::before{content:"▮ ";color:var(--cyn)}
+.sig{display:inline-flex;gap:6px;align-items:baseline;white-space:nowrap}
+.sig i{font-style:normal;color:var(--yel);letter-spacing:0;display:inline-block;min-width:4ch}
+.sig em{font-style:normal;color:var(--red);text-shadow:1px 0 var(--cyn),-1px 0 var(--red)}
+.sig.jit{transform:translateX(2px) skewX(-8deg);opacity:.75}
+.sig.cut em{clip-path:inset(35% 0 20% 0)}
 
 .msg{margin:22px 0 0;padding:12px 14px 12px;border-left:3px solid var(--yel);background:rgba(245,229,11,.05)}
 .msg h2{margin:0 0 8px;font:500 12px/1 "Share Tech Mono",monospace;letter-spacing:.16em;color:var(--yel)}
@@ -96,7 +103,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 .act{font-size:12px;letter-spacing:.14em;color:var(--cyn);white-space:nowrap}
 
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.16em;color:var(--soft)}
-.barcode{width:120px;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.75}
+.barcode{display:block;width:198px;height:auto;flex:none;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 
 /* sound */
 .sound{--cut:9px;position:fixed;right:16px;bottom:46px;z-index:6;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;background:#000;border:1px solid var(--yel)}
@@ -129,15 +136,15 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 <main>
   <div class="frame chamfer">
   <article class="card chamfer">
-    <div class="top"><span>OPERATIVE FILE // LPN-2097</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f5e50b" d="M3 2l5 5.5L12 6l4 1.5L21 2v9.5L17.5 16 12 22l-5.5-6L3 11.5z"/><path fill="#050507" d="M6.5 10.8l3.6 1.2-.6 1.4zM17.5 10.8l-3.6 1.2.6 1.4zM10.4 17h3.2L12 19.2z"/></svg>
+    <div class="top"><span>OPERATIVE FILE // LPN-2076</span>
+      <svg viewBox="0 0 24 24" aria-label="Ouroboros" role="img"><g fill="none" stroke="#f5e50b" stroke-linecap="round"><path d="M17.47 6.72 A7.6 7.6 0 1 1 9.40 4.86" stroke-width="2.7"/><path d="M9.15 4.95 A7.6 7.6 0 0 1 15.09 5.06" stroke-width="1.4"/></g><path fill="#f5e50b" stroke="#f5e50b" stroke-width=".5" stroke-linejoin="round" d="M13.52 2.77 L15.01 4.79 L12.73 4.74 L14.10 6.57 L16.35 7.47 L17.97 6.67 L17.97 4.65 L16.05 3.19 Z"/><circle cx="16.40" cy="4.78" r="0.6" fill="#050507"/></svg>
     </div>
     <div class="who">
-      <div class="ava chamfer"><img class="chamfer" src="avatar.png" alt="Levi P.N avatar" width="98" height="98"><span class="dot">● ONLINE</span></div>
+      <div class="avawrap"><div class="ava chamfer"><img class="chamfer" src="avatar.png" alt="Levi P.N avatar" width="98" height="98"></div><span class="dot" id="status">● ONLINE</span></div>
       <div>
         <h1><span class="g" data-t="Levi P.N">Levi P.N</span></h1>
         <p class="handle"><em>@</em>levi_pn</p>
-        <div class="readout"><span>ID LPN-2097</span><span>SIGNAL STRONG</span></div>
+        <div class="readout"><span class="id">ID LPN-2076</span><span class="sig" id="sig">SIGNAL: <i id="sigBars">▂▄▆█</i> <em id="sigTxt">UNSTABLE</em></span></div>
       </div>
     </div>
 
@@ -166,7 +173,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
         <span class="nm"><b>Instagram</b><small>@levicthonaut</small></span><span class="act">CONNECT ▸</span></a></li>
     </ul>
 
-    <div class="foot"><span>END OF FILE</span><span class="barcode" aria-hidden="true"></span></div>
+    <div class="foot"><span>END OF FILE</span><svg class="barcode" viewBox="0 0 99 29" width="198" height="58" shape-rendering="crispEdges" role="img" aria-label="Barcode 07062000"><rect width="99" height="29" fill="#eef0f4"/><g fill="#050507"><rect x="10" y="2" width="2" height="19"/><rect x="13" y="2" width="1" height="19"/><rect x="16" y="2" width="3" height="19"/><rect x="21" y="2" width="1" height="19"/><rect x="24" y="2" width="2" height="19"/><rect x="29" y="2" width="1" height="19"/><rect x="32" y="2" width="1" height="19"/><rect x="35" y="2" width="2" height="19"/><rect x="39" y="2" width="1" height="19"/><rect x="43" y="2" width="2" height="19"/><rect x="47" y="2" width="1" height="19"/><rect x="50" y="2" width="3" height="19"/><rect x="54" y="2" width="2" height="19"/><rect x="57" y="2" width="2" height="19"/><rect x="61" y="2" width="2" height="19"/><rect x="65" y="2" width="1" height="19"/><rect x="68" y="2" width="1" height="19"/><rect x="70" y="2" width="4" height="19"/><rect x="76" y="2" width="2" height="19"/><rect x="81" y="2" width="3" height="19"/><rect x="85" y="2" width="1" height="19"/><rect x="87" y="2" width="2" height="19"/></g><text x="49.5" y="27.2" text-anchor="middle" font-family="Share Tech Mono, monospace" font-size="5.6" fill="#050507" letter-spacing="1.2" shape-rendering="auto">07062000</text></svg></div>
   </article>
   </div>
 </main>
@@ -258,6 +265,41 @@ $("discord").addEventListener("click", async () => {
   catch (e) { s.textContent = "levi_pn"; }
   setTimeout(() => { s.textContent = "COPY ▸"; }, 1800);
 });
+
+// signal: UNSTABLE, always glitching
+const SIG = "UNSTABLE", BARS = ["▂▄▆█", "▂▄▆_", "▂▄__", "▂___", "____", "▂▄▆_", "▂_▆_"];
+setInterval(() => {
+  const s = SIG.split("");
+  if (Math.random() < 0.45) { const n = 1 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) s[Math.random() * s.length | 0] = GLYPHS[Math.random() * GLYPHS.length | 0]; }
+  $("sigTxt").textContent = s.join("");
+  $("sigBars").textContent = BARS[Math.random() * BARS.length | 0];
+  $("sig").classList.toggle("jit", Math.random() < 0.25);
+  $("sig").classList.toggle("cut", Math.random() < 0.15);
+  $("sigTxt").style.color = Math.random() < 0.15 ? "var(--cyn)" : "";
+}, 110);
+
+// status tag flips between states with a glitch
+const STATES = [["ONLINE", "#19e6ff"], ["AWAY", "#f5e50b"], ["DO NOT DISTURB", "#ff2a4f"], ["OFFLINE", "#7d818c"], ["UNKNOWN", "#c08bff"]];
+let cur = 0;
+async function glitchTo(i) {
+  const el = $("status");
+  el.classList.add("glitching");
+  for (let k = 0; k < 7; k++) {
+    const pick = STATES[Math.random() * STATES.length | 0];
+    el.textContent = "● " + pick[0].split("").map(ch => ch === " " || Math.random() < 0.45 ? ch : GLYPHS[Math.random() * GLYPHS.length | 0]).join("");
+    el.style.color = STATES[Math.random() * STATES.length | 0][1];
+    await wait(55);
+  }
+  el.textContent = "● " + STATES[i][0];
+  el.style.color = STATES[i][1];
+  el.classList.remove("glitching");
+}
+(function loop() {
+  setTimeout(async () => {
+    let n; do { n = Math.random() * STATES.length | 0; } while (n === cur);
+    cur = n; await glitchTo(n); loop();
+  }, 1400 + Math.random() * 2600);
+})();
 
 const T = "LEVI P.N // DANCING AT ROCK BOTTOM // ";
 let ti = 0;
