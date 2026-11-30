@@ -351,7 +351,7 @@ setInterval(() => {
 }, 110);
 
 // status tag flips between states with a glitch
-const STATES = [["ONLINE", "#19e6ff"], ["AWAY", "#f5e50b"], ["OFFLINE", "#7d818c"], ["UNKNOWN", "#c08bff"]];
+const STATES = [["ONLINE", "#19e6ff"], ["AWAY", "#f5e50b"], ["DO NOT DISTURB", "#ff2a4f"], ["OFFLINE", "#7d818c"], ["UNKNOWN", "#c08bff"]];
 let cur = 0;
 async function glitchTo(i) {
   const el = $("status");
