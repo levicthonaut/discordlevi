@@ -119,14 +119,14 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 /* intel-file popup on avatar hover */
 .avawrap{cursor:crosshair;outline:none}
 .avawrap:focus-visible .ava{outline:2px solid var(--cyn);outline-offset:3px}
-.dossier{--r:#f2675a;--rd:rgba(242,103,90,.55);--rb:#2a1214;position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:16px;pointer-events:none;visibility:hidden}
-.dossier.on{visibility:visible}
+.dossier{--r:#f2675a;--rd:rgba(242,103,90,.55);--rb:#2a1214;position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:16px;pointer-events:none;visibility:hidden;background:rgba(0,0,0,0);transition:background .2s}
+.dossier.on{visibility:visible;background:rgba(0,0,0,.55)}
 .dz{position:relative;width:min(100%,760px);max-height:calc(100% - 32px);overflow:auto;display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1.25fr);gap:10px;padding:10px;background:rgba(24,10,12,.94);border:2px solid var(--r);color:var(--r);font:500 13px/1.35 "Chakra Petch",sans-serif;text-transform:uppercase;text-shadow:0 0 6px rgba(242,103,90,.45);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 40px rgba(242,103,90,.25);--cut:16px;transform:scaleY(.02);opacity:0}
 .dossier.on .dz{animation:crt .32s steps(6,end) forwards}
 @keyframes crt{0%{transform:scaleY(.02) scaleX(1.05);opacity:1;filter:brightness(3)}40%{transform:scaleY(.6);opacity:.6}55%{transform:scaleY(1);opacity:1;filter:brightness(1.6)}70%{opacity:.4}100%{transform:none;opacity:1;filter:none}}
 .dz::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
 .dz-photo{position:relative;border:1px solid var(--r);background:#1a0a0b;min-height:260px;overflow:hidden}
-.dz-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.15) brightness(1.08)}
+.dz-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.15) brightness(1.08)}
 .dz-photo .tint{position:absolute;inset:0;background:var(--r);mix-blend-mode:multiply}
 .dz-photo .br{position:absolute;width:14px;height:14px;border:2px solid var(--r)}
 .dz-photo .tl{left:6px;top:6px;border-right:0;border-bottom:0}.dz-photo .trr{right:6px;top:6px;border-left:0;border-bottom:0}
@@ -223,9 +223,9 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 
 <div class="dossier" id="dossier" aria-hidden="true">
   <div class="dz chamfer" role="dialog" aria-label="Intel file: Levi P.N">
-    <div class="dz-photo"><img src="avatar.png" alt=""><span class="tint"></span><span class="br tl"></span><span class="br trr"></span><span class="br bl"></span><span class="br brr"></span></div>
+    <div class="dz-photo"><img src="dossier.jpg" alt=""><span class="tint"></span><span class="br tl"></span><span class="br trr"></span><span class="br bl"></span><span class="br brr"></span></div>
     <div class="dz-col">
-      <div class="dz-code"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#f2675a" stroke-linecap="round"><path d="M17.47 6.72 A7.6 7.6 0 1 1 9.40 4.86" stroke-width="2.7"/><path d="M9.15 4.95 A7.6 7.6 0 0 1 15.09 5.06" stroke-width="1.4"/></g><path fill="#f2675a" stroke="#f2675a" stroke-width=".5" stroke-linejoin="round" d="M13.52 2.77 L15.01 4.79 L12.73 4.74 L14.10 6.57 L16.35 7.47 L17.97 6.67 L17.97 4.65 L16.05 3.19 Z"/><circle cx="16.40" cy="4.78" r="0.6" fill="#2a1214"/></svg><i></i><span>LPN-2076/CTHN/0x7F3A</span></div>
+      <div class="dz-code"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#f2675a" stroke-linecap="round"><path d="M17.47 6.72 A7.6 7.6 0 1 1 9.40 4.86" stroke-width="2.7"/><path d="M9.15 4.95 A7.6 7.6 0 0 1 15.09 5.06" stroke-width="1.4"/></g><path fill="#f2675a" stroke="#f2675a" stroke-width=".5" stroke-linejoin="round" d="M13.52 2.77 L15.01 4.79 L12.73 4.74 L14.10 6.57 L16.35 7.47 L17.97 6.67 L17.97 4.65 L16.05 3.19 Z"/><circle cx="16.40" cy="4.78" r="0.6" fill="#2a1214"/></svg><i></i><span>LPN-2076/CTHN</span></div>
       <dl>
         <dt>Name</dt><dd>Levi P.N</dd>
         <dt>Codename</dt><dd>Cthonaut</dd>
@@ -237,7 +237,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
     </div>
     <div class="dz-col dz-sum">
       <div class="dz-sumhead">
-        <div><div class="dz-code"><i></i><span>DF/76/LPN-2076</span></div><h3>Executive summary</h3></div>
+        <div><div class="dz-code"><i></i><span>DF/76</span></div><h3>Executive summary</h3></div>
         <div class="dz-agency"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#f2675a" stroke-linecap="round"><path d="M17.47 6.72 A7.6 7.6 0 1 1 9.40 4.86" stroke-width="2.7"/><path d="M9.15 4.95 A7.6 7.6 0 0 1 15.09 5.06" stroke-width="1.4"/></g><path fill="#f2675a" stroke="#f2675a" stroke-width=".5" stroke-linejoin="round" d="M13.52 2.77 L15.01 4.79 L12.73 4.74 L14.10 6.57 L16.35 7.47 L17.97 6.67 L17.97 4.65 L16.05 3.19 Z"/><circle cx="16.40" cy="4.78" r="0.6" fill="#2a1214"/></svg><b>CTHONIC</b><small>Underworld intel archive</small></div>
       </div>
       <span class="dz-tag">Leviathan</span>
