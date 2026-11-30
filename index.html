@@ -16,7 +16,7 @@
 <style>
 /* VOICE moody techno-thriller, a gun-for-hire's dossier
    IDEA an operative file pulled up on a black-market contract terminal in a rain-soaked sea city
-   PICTURE pixel megastructures rising from a night sea (city.gif), rain and flickering neon, behind a chamfered HUD panel
+   PICTURE the IMPULSE edit looping full-bleed (impulse.mp4; city.gif as fallback), behind a chamfered HUD panel
    COLOUR near-black ground, neon yellow leads, cyan support, red for alerts
    TYPE Chakra Petch display + Share Tech Mono text
    LAYOUT one centred column ~480px on every screen; hazard tickers top and bottom; sound dock bottom-right */
@@ -26,7 +26,8 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.6 "Share Tech Mono",ui-monospace,Consolas,monospace;overflow-x:clip}
 a{color:inherit}
-.bg{position:fixed;inset:-40px 0;z-index:-3;background:#050507 url(city.gif) center bottom/cover no-repeat;image-rendering:pixelated;will-change:transform}
+.bgv{position:fixed;left:0;top:-40px;width:100%;height:calc(100% + 80px);object-fit:cover;z-index:-3;background:#050507;will-change:transform}
+.bg{position:fixed;inset:-40px 0;z-index:-4;background:#050507 url(city.gif) center bottom/cover no-repeat;image-rendering:pixelated;will-change:transform}
 .shade{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(5,5,7,.55),rgba(5,5,7,.25) 40%,rgba(5,5,7,.7))}
 .scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
 .chamfer{clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
@@ -162,6 +163,7 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
 </head>
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
+<video class="bgv" id="bgv" autoplay muted loop playsinline preload="auto" poster="impulse_poster.jpg" aria-hidden="true"><source src="impulse.mp4" type="video/mp4"></video>
 <div class="shade" aria-hidden="true"></div>
 <div class="scan" aria-hidden="true"></div>
 
@@ -261,7 +263,6 @@ h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;inset:0;opacit
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
   <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Music volume">
 </div>
-<audio id="music" src="music.mp3" loop preload="auto"></audio>
 
 <script>
 {
@@ -269,21 +270,25 @@ const $ = id => document.getElementById(id);
 const LINES = ["I was angry with my friend:", "I told my wrath, my wrath did end.", "I was angry with my foe:", "I told it not, my wrath did grow."];
 const GLYPHS = "▓▒░#%&@$<>/\\|01アイウエオカキクケコサシスセソタチツテト";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const audio = $("music");
-let hasMusic = false, started = false;
-
-audio.addEventListener("canplay", () => { hasMusic = true; $("sound").hidden = !started; }, { once: true });
-audio.addEventListener("error", () => { hasMusic = false; $("gateSub").textContent = "CLICK TO CONNECT"; $("sound").hidden = true; });
-audio.volume = 0.5;
+const vid = $("bgv");
+let started = false;
+vid.volume = 0.5;
+vid.play().catch(() => {});
+function noVideo() { vid.hidden = true; $("sound").hidden = true; $("gateSub").textContent = "CLICK TO CONNECT"; }
+vid.addEventListener("error", noVideo);
+vid.querySelector("source").addEventListener("error", noVideo);
 function setSound(on) {
   $("sound").classList.toggle("off", !on);
-  $("mute").setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
+  $("mute").setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
 }
 $("mute").addEventListener("click", () => {
-  if (audio.paused) audio.play().then(() => setSound(true)).catch(() => setSound(false));
-  else { audio.pause(); setSound(false); }
+  if (vid.muted) { vid.muted = false; vid.play().catch(() => {}); setSound(true); }
+  else { vid.muted = true; setSound(false); }
 });
-$("vol").addEventListener("input", e => { audio.volume = +e.target.value; });
+$("vol").addEventListener("input", e => {
+  vid.volume = +e.target.value;
+  if (vid.muted && vid.volume > 0) { vid.muted = false; setSound(true); }
+});
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function decrypt() {
@@ -322,9 +327,10 @@ function enter() {
   started = true;
   $("gate").classList.add("gone");
   document.body.classList.add("alive");
-  if (hasMusic || audio.readyState >= 2) {
+  if (!vid.hidden) {
     $("sound").hidden = false;
-    audio.play().then(() => setSound(true)).catch(() => setSound(false));
+    vid.muted = false;
+    vid.play().then(() => setSound(true)).catch(() => { vid.muted = true; vid.play().catch(() => {}); setSound(false); });
   }
   decrypt();
   revealLinks();
@@ -394,7 +400,7 @@ let ti = 0;
 if (!reduce) setInterval(() => { ti = (ti + 1) % T.length; document.title = T.slice(ti) + T.slice(0, ti); }, 300);
 
 const bg = $("bg");
-if (!reduce) addEventListener("scroll", () => { bg.style.transform = `translateY(${scrollY * -0.15}px)`; }, { passive: true });
+if (!reduce) addEventListener("scroll", () => { const t = `translateY(${scrollY * -0.15}px)`; bg.style.transform = t; vid.style.transform = t; }, { passive: true });
 }
 </script>
 </body>
